@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ssh lab-*)",
+      "mcp__claude_ai_Google_Calendar__create_event",
+      "mcp__claude_ai_Google_Calendar__update_event",
+      "mcp__claude_ai_Google_Calendar__delete_event",
+      "mcp__claude_ai_Gmail__search_threads",
+      "mcp__claude_ai_Gmail__get_thread",
+      "mcp__claude_ai_Gmail__get_message",
+      "mcp__claude_ai_Gmail__list_labels",
+      "mcp__claude_ai_Gmail__label_thread",
+      "mcp__claude_ai_Gmail__unlabel_thread",
+      "mcp__claude_ai_Gmail__create_draft",
+      "mcp__claude_ai_Gmail__update_draft",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Edit(tasks.md)",
+      "Edit(pending.md)",
+      "Edit(context/**)",
+      "Edit(research/observations.md)"
+    ],
+    "deny": [
+      "mcp__claude_ai_Gmail__send_message",
+      "mcp__claude_ai_Gmail__forward",
+      "mcp__claude_ai_Gmail__reply",
+      "mcp__claude_ai_Gmail__trash_message",
+      "mcp__claude_ai_Gmail__trash_thread",
+      "mcp__claude_ai_Gmail__delete_label",
+      "mcp__claude_ai_Gmail__mark_message_spam",
+      "mcp__claude_ai_Gmail__mark_thread_spam"
+    ],
+    "ask": [
+      "mcp__claude_ai_Google_Drive__share_file",
+      "WebFetch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "mcp__claude_ai_Gmail__delete_draft"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__claude_ai_Gmail__label_thread|mcp__claude_ai_Gmail__unlabel_thread|mcp__claude_ai_Gmail__label_message|mcp__claude_ai_Gmail__unlabel_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/gmail-label-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
